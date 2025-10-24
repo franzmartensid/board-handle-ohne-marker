@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Markerlose AR mit Bodenplatzierung</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f3f3f3;
+  }
+  model-viewer {
+    width: 100%;
+    height: 100%;
+  }
+  #instructions {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #000;
+    font-family: sans-serif;
+    background: rgba(255,255,255,0.8);
+    padding: 8px 12px;
+    border-radius: 8px;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div id="instructions">
+  Tippe auf den Bildschirm und wähle die Fläche aus, auf der das Modell stehen soll.
+</div>
+
+<model-viewer
+  src="https://franzmartensid.github.io/Franz-Fridolin/board-handle.glb"
+  ios-src="https://franzmartensid.github.io/Franz-Fridolin/3dpea.com_ImageToStl.com_Ohne+Titel.usdz"
+  ar
+  ar-modes="quick-look scene-viewer"
+  camera-controls
+  auto-rotate
+  scale="0.1 0.1 0.1"
+  ar-placement="floor"
+  alt="3D Modell">
+</model-viewer>
+
+</body>
+</html>
